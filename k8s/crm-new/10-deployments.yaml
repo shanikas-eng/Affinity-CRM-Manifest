@@ -445,7 +445,8 @@ spec:
             - { name: SLA_ENGINE_ENABLED, value: "true" }
             - { name: SLA_ENGINE_FREQUENT_CRON, value: "0 */10 * * * *" }
             - { name: SLA_ENGINE_EOD_CRON, value: "0 0 22 * * *" }
-            - { name: SLA_ENGINE_LEAD_FREEZE_ENABLED, value: "false" }
+            - { name: SLA_ENGINE_LEAD_FREEZE_ENABLED, value: "true" }
+            - { name: AUTH_SERVICE_URL, value: "http://pd-ms-auth-service:8401" }
 
 ---
 apiVersion: apps/v1
