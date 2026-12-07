@@ -170,7 +170,7 @@ spec:
       imagePullSecrets: [{ name: dockerhub }]
       containers:
         - name: app
-          image: sysadminaffiniti/affiniti_ms_system:1.0.0.2823
+          image: sysadminaffiniti/affiniti_ms_system:1.0.0.2828
           imagePullPolicy: Always
           ports: [{ containerPort: 8183 }]
           env:
