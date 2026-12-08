@@ -523,7 +523,6 @@ spec:
             - { name: NOTIFY_DISPATCHER_ENABLED, value: "true" }
             - { name: NOTIFY.PURGE.ENABLED, value: "false" }
             - { name: NOTIFY_AUTH_TOKEN-URI, value: "http://pd-ms-auth-service:8401/api/authservice/oauth/token" }
-            - { name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE, value: "http://pd-discovery-service:8400/eureka" }
             - { name: NOTIFY_EMAIL_MODE, value: "live" }
             - { name: NOTIFY_EMAIL_FROM, value: "Affiniti CRM <affinititesting@gmail.com>" }
             - { name: SPRING_MAIL_HOST, value: "smtp-relay.brevo.com" }
