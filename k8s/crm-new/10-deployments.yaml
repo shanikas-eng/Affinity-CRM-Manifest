@@ -181,7 +181,7 @@ spec:
             - { name: SPRING_DATASOURCE_URL,      valueFrom: { secretKeyRef: { name: mariadb, key: url } } }
             - { name: SPRING_DATASOURCE_USERNAME, valueFrom: { secretKeyRef: { name: mariadb, key: username } } }
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
-#            - { name: AUDIT_NOTIFICATION_ENABLED, value: "false" }
+            - { name: AUDIT_NOTIFICATION_ENABLED, value: "true" }
             - { name: APP_FRONTEND_URL, value: "https://crm-new.affiniti-crm2.duckdns.org/" }
             - { name: SERVER_SERVLET_SESSION_COOKIE_SECURE, value: "true" }
             - { name: SERVER_SERVLET_SESSION_COOKIE_SAMESITE, value: "lax" }
@@ -189,6 +189,7 @@ spec:
             - { name: AUTH_SESSION_REVOCATION_CLIENT_SECRET, valueFrom: { secretKeyRef: { name: system-service-revoker, key: AUTH_SESSION_REVOCATION_CLIENT_SECRET } } }
             - { name: AUTH_SERVICE_URL, value: "http://pd-ms-auth-service:8401" }
             - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
+            - { name: NOTIFICATION_MOBILEPUSH_ENABLED, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -494,7 +495,7 @@ metadata:
     # :1.0.0.808 (the tag compose was using) — error persists.
     # Rebuild image, then scale to 1.
 spec:
-  replicas: 0
+  replicas: 1
   selector: { matchLabels: { app: pd-crm-notify-sv } }
   template:
     metadata: { labels: { app: pd-crm-notify-sv } }
@@ -513,6 +514,22 @@ spec:
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
             - { name: APP_MAIL_SERVICE_RUN, value: "true" }
             - { name: APP_SMS_SERVICE_RUN, value: "true" }
+            - { name: NOTIFY_MOBILE_PUSH_ENABLED, value: "true" }
+            - { name: NOTIFY_MOBILE_PUSH_MODE, value: "live" }
+            - { name: NOTIFY_MOBILE_PUSH_FCM_PROJECT_ID, value: "affiniti-crm" }
+            - { name: NOTIFY_MOBILE_PUSH_FCM_CREDENTIALS_FILE, value: "/etc/affiniti/fcm/service-account.json" }
+          volumeMounts:
+            - name: firebase-service-account
+              mountPath: /etc/affiniti/fcm
+              readOnly: true
+
+      volumes:
+        - name: firebase-service-account
+          secret:
+            secretName: firebase-service-account
+            items:
+              - key: service-account.json
+                path: service-account.json
 
 # ─── Workflow service (Flowable OSS engine + Authorization Module backend) ───
 # NEW on the v3_dev pull (2026-08-19). Powers the Authorization Module screens
