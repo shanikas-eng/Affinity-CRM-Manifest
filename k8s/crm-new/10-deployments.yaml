@@ -147,6 +147,7 @@ spec:
             - { name: META_PAGE_ID, value: "107398172638512" }
             - { name: META_RETRY_ENABLED, value: "true" }
             - { name: AUTH_SERVICE_URL, value: "http://pd-ms-auth-service:8401" }
+            - { name: NOTIFICATION_ENQUEUE_ENABLED, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -519,6 +520,20 @@ spec:
             - { name: NOTIFY_MOBILE_PUSH_FCM_PROJECT_ID, value: "affiniti-crm" }
             - { name: NOTIFY_MOBILE_PUSH_FCM_CREDENTIALS_FILE, value: "/etc/affiniti/fcm/service-account.json" }
             - { name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE, valueFrom: { configMapKeyRef: { name: eureka, key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE } } }
+            - { name: NOTIFY_DISPATCHER_ENABLED, value: "true" }
+            - { name: NOTIFY.PURGE.ENABLED, value: "false" }
+            - { name: NOTIFY_AUTH_TOKEN-URI, value: "http://pd-ms-auth-service:8401/api/authservice/oauth/token" }
+            - { name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE, value: "http://pd-discovery-service:8400/eureka" }
+            - { name: NOTIFY_EMAIL_MODE, value: "live" }
+            - { name: NOTIFY_EMAIL_FROM, value: "Affiniti CRM <affinititesting@gmail.com>" }
+            - { name: SPRING_MAIL_HOST, value: "smtp-relay.brevo.com" }
+            - { name: SPRING_MAIL_PORT, value: "587" }
+            - { name: SPRING_MAIL_USERNAME, value: "c56581001@smtp-brevo.com" }
+            - { name: SPRING_MAIL_PASSWORD, value: "xsmtpsib-0840cc34b703b656163ce14fd829f89bab3ff87da4a58e4fefdccd035a798759-H3HvgFT4Dm55KHl2" }
+            - { name: NOTIFY_SMS_MODE, value: "log" }
+            - { name: NOTIFY_SMS_NOTIFY-LK_USER-ID, value: "33896" }
+            - { name: NOTIFY_SMS_NOTIFY-LK_API-KEY, value: "OTdEE0gLbVz44GtwXXBp" }
+            - { name: NOTIFY_SMS_NOTIFY-LK_SENDER-ID, value: "NotifyDEMO" }
           volumeMounts:
             - name: firebase-service-account
               mountPath: /etc/affiniti/fcm
