@@ -518,6 +518,7 @@ spec:
             - { name: NOTIFY_MOBILE_PUSH_MODE, value: "live" }
             - { name: NOTIFY_MOBILE_PUSH_FCM_PROJECT_ID, value: "affiniti-crm" }
             - { name: NOTIFY_MOBILE_PUSH_FCM_CREDENTIALS_FILE, value: "/etc/affiniti/fcm/service-account.json" }
+            - { name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE, valueFrom: { configMapKeyRef: { name: eureka, key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE } } }
           volumeMounts:
             - name: firebase-service-account
               mountPath: /etc/affiniti/fcm
