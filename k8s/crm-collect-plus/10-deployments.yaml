@@ -1,4 +1,4 @@
-# v3_dev stack → namespace crm-new
+# v3_dev stack → namespace crm-collect-plus
 # All Deployments + ClusterIP Services.
 # Env vars use Spring Boot relaxed-binding UPPER_UNDERSCORE form
 # (k8s Pod env names must match C_IDENTIFIER — no dots/dashes allowed).
@@ -28,6 +28,7 @@ spec:
               value: "8400"
             - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
               value: "http://pd-discovery-service:8400/eureka"
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -62,6 +63,16 @@ spec:
             - { name: SPRING_DATASOURCE_URL,      valueFrom: { secretKeyRef: { name: mariadb, key: url } } }
             - { name: SPRING_DATASOURCE_USERNAME, valueFrom: { secretKeyRef: { name: mariadb, key: username } } }
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
+            - { name: AUTH_REFRESH_COOKIE_ENABLED, value: "true" }
+            - { name: AUTH_REFRESH_COOKIE_NAME, value: "affiniti_rt" }
+            - { name: AUTH_REFRESH_COOKIE_CLIENTS, value: "spa-pkce-client-qa" }
+            - { name: AUTH_REFRESH_COOKIE_SECURE, value: "true" }
+            - { name: AUTH_REFRESH_COOKIE_STRIP_BODY, value: "true" }
+            - { name: SERVER_SERVLET_SESSION_COOKIE_SECURE, value: "true" }
+            - { name: SERVER_SERVLET_SESSION_COOKIE_SAMESITE, value: "lax" }
+            - { name: AUTH_ISSUERURI, value: "https://crm-collect-plus.affiniti-crm2.duckdns.org/api/auth-service" }
+            - { name: AUTH_USER_BACKED_CLIENTS, value: "ai-agent" }
 ---
 apiVersion: v1
 kind: Service
@@ -92,6 +103,7 @@ spec:
             - { name: SERVER_PORT, value: "8402" }
             - { name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE, valueFrom: { configMapKeyRef: { name: eureka, key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE } } }
             - { name: EUREKA_INSTANCE_PREFER_IP_ADDRESS, value: "true" }
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -127,6 +139,15 @@ spec:
             - { name: SPRING_DATASOURCE_URL,      valueFrom: { secretKeyRef: { name: mariadb, key: url } } }
             - { name: SPRING_DATASOURCE_USERNAME, valueFrom: { secretKeyRef: { name: mariadb, key: username } } }
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
+            - { name: META_VERIFY_TOKEN, value: "SQE6N7v8-vNK7PmcDBZHdRSUoXlZ9e2u" }
+            - { name: META_APP_SECRET, value: "b1d02419894e93524a50c845aaf53f11" }
+            - { name: META_PAGE_ACCESS_TOKEN, value: "EAAcUb3USP4cBS4xYijtKNZAwZB3EiYqzy1yALRmI2YoEIJiMl0SzmOEVpPFu6mZATdBECZAUF0NOmFbX9KnUSQjZCBCyUS1Sovc8PcrUlElD3VMntrf1xMRzLFDVQzLKUZAZBHKgiRCIV6dM8hEMK14yMsZCFdbCZBuWS3iHRZBxRxfmGVvMRtW5clOFLJXRO27yncVQZDZD" }
+            - { name: META_INTEGRATION_CLIENT_SECRET, value: "1UhV_P_iLJVJpbsxaGf0Rwu83bvF10ms2sJCIxN4JrU" }
+            - { name: META_PAGE_ID, value: "107398172638512" }
+            - { name: META_RETRY_ENABLED, value: "true" }
+            - { name: AUTH_SERVICE_URL, value: "http://pd-ms-auth-service:8401" }
+            - { name: NOTIFICATION_ENQUEUE_ENABLED, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -161,6 +182,15 @@ spec:
             - { name: SPRING_DATASOURCE_URL,      valueFrom: { secretKeyRef: { name: mariadb, key: url } } }
             - { name: SPRING_DATASOURCE_USERNAME, valueFrom: { secretKeyRef: { name: mariadb, key: username } } }
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
+            - { name: AUDIT_NOTIFICATION_ENABLED, value: "true" }
+            - { name: APP_FRONTEND_URL, value: "https://crm-collect-plus.affiniti-crm2.duckdns.org/" }
+            - { name: SERVER_SERVLET_SESSION_COOKIE_SECURE, value: "true" }
+            - { name: SERVER_SERVLET_SESSION_COOKIE_SAMESITE, value: "lax" }
+            - { name: AUTH_SESSION_REVOCATION_ENABLED, value: "true" }
+            - { name: AUTH_SESSION_REVOCATION_CLIENT_SECRET, valueFrom: { secretKeyRef: { name: system-service-revoker, key: AUTH_SESSION_REVOCATION_CLIENT_SECRET } } }
+            - { name: AUTH_SERVICE_URL, value: "http://pd-ms-auth-service:8401" }
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
+            - { name: NOTIFICATION_MOBILEPUSH_ENABLED, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -195,6 +225,7 @@ spec:
             - { name: SPRING_DATASOURCE_URL,      valueFrom: { secretKeyRef: { name: mariadb, key: url } } }
             - { name: SPRING_DATASOURCE_USERNAME, valueFrom: { secretKeyRef: { name: mariadb, key: username } } }
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -229,6 +260,7 @@ spec:
             - { name: SPRING_DATASOURCE_URL,      valueFrom: { secretKeyRef: { name: mariadb, key: url } } }
             - { name: SPRING_DATASOURCE_USERNAME, valueFrom: { secretKeyRef: { name: mariadb, key: username } } }
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -263,6 +295,7 @@ spec:
             - { name: SPRING_DATASOURCE_URL,      valueFrom: { secretKeyRef: { name: mariadb, key: url } } }
             - { name: SPRING_DATASOURCE_USERNAME, valueFrom: { secretKeyRef: { name: mariadb, key: username } } }
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -297,6 +330,7 @@ spec:
             - { name: SPRING_DATASOURCE_URL,      valueFrom: { secretKeyRef: { name: mariadb, key: url } } }
             - { name: SPRING_DATASOURCE_USERNAME, valueFrom: { secretKeyRef: { name: mariadb, key: username } } }
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
 ---
 apiVersion: v1
 kind: Service
@@ -397,6 +431,7 @@ spec:
             - { name: SPRING_DATASOURCE_URL,      valueFrom: { secretKeyRef: { name: mariadb, key: url } } }
             - { name: SPRING_DATASOURCE_USERNAME, valueFrom: { secretKeyRef: { name: mariadb, key: username } } }
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
+            - { name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE, valueFrom: { configMapKeyRef: { name: eureka, key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE } } }
             - { name: CRONJOB_EXECUTION_HRS, value: "11" }
             - { name: CRONJOB_EXECUTION_MIN, value: "45" }
             - { name: CRONJOB_DELAY, value: "100000" }
@@ -410,6 +445,11 @@ spec:
             - { name: CROSSSELL_CRONJOB_RUN, value: "true" }
             - { name: CROSSSELL_CRONJOB_EXECUTIONTIME, value: "100000" }
             - { name: SLA_VIOLATION_EMAIL_EXECUTIONTIME, value: "0 47 17 * * *" }
+            - { name: SLA_ENGINE_ENABLED, value: "true" }
+            - { name: SLA_ENGINE_FREQUENT_CRON, value: "0 */10 * * * *" }
+            - { name: SLA_ENGINE_EOD_CRON, value: "0 0 22 * * *" }
+            - { name: SLA_ENGINE_LEAD_FREEZE_ENABLED, value: "true" }
+            - { name: AUTH_SERVICE_URL, value: "http://pd-ms-auth-service:8401" }
 
 ---
 apiVersion: apps/v1
@@ -456,7 +496,7 @@ metadata:
     # :1.0.0.808 (the tag compose was using) — error persists.
     # Rebuild image, then scale to 1.
 spec:
-  replicas: 0
+  replicas: 1
   selector: { matchLabels: { app: pd-crm-notify-sv } }
   template:
     metadata: { labels: { app: pd-crm-notify-sv } }
@@ -475,6 +515,36 @@ spec:
             - { name: SPRING_DATASOURCE_PASSWORD, valueFrom: { secretKeyRef: { name: mariadb, key: password } } }
             - { name: APP_MAIL_SERVICE_RUN, value: "true" }
             - { name: APP_SMS_SERVICE_RUN, value: "true" }
+            - { name: NOTIFY_MOBILE_PUSH_ENABLED, value: "true" }
+            - { name: NOTIFY_MOBILE_PUSH_MODE, value: "live" }
+            - { name: NOTIFY_MOBILE_PUSH_FCM_PROJECT_ID, value: "affiniti-crm" }
+            - { name: NOTIFY_MOBILE_PUSH_FCM_CREDENTIALS_FILE, value: "/etc/affiniti/fcm/service-account.json" }
+            - { name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE, valueFrom: { configMapKeyRef: { name: eureka, key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE } } }
+            - { name: NOTIFY_DISPATCHER_ENABLED, value: "true" }
+            - { name: NOTIFY.PURGE.ENABLED, value: "false" }
+            - { name: NOTIFY_AUTH_TOKEN-URI, value: "http://pd-ms-auth-service:8401/api/authservice/oauth/token" }
+            - { name: NOTIFY_EMAIL_MODE, value: "live" }
+            - { name: NOTIFY_EMAIL_FROM, value: "Affiniti CRM <affinititesting@gmail.com>" }
+            - { name: SPRING_MAIL_HOST, value: "smtp-relay.brevo.com" }
+            - { name: SPRING_MAIL_PORT, value: "587" }
+            - { name: SPRING_MAIL_USERNAME, value: "c56581001@smtp-brevo.com" }
+            - { name: SPRING_MAIL_PASSWORD, value: "xsmtpsib-0840cc34b703b656163ce14fd829f89bab3ff87da4a58e4fefdccd035a798759-H3HvgFT4Dm55KHl2" }
+            - { name: NOTIFY_SMS_MODE, value: "log" }
+            - { name: NOTIFY_SMS_NOTIFY-LK_USER-ID, value: "33896" }
+            - { name: NOTIFY_SMS_NOTIFY-LK_API-KEY, value: "OTdEE0gLbVz44GtwXXBp" }
+            - { name: NOTIFY_SMS_NOTIFY-LK_SENDER-ID, value: "NotifyDEMO" }
+          volumeMounts:
+            - name: firebase-service-account
+              mountPath: /etc/affiniti/fcm
+              readOnly: true
+
+      volumes:
+        - name: firebase-service-account
+          secret:
+            secretName: firebase-service-account
+            items:
+              - key: service-account.json
+                path: service-account.json
 
 # ─── Workflow service (Flowable OSS engine + Authorization Module backend) ───
 # NEW on the v3_dev pull (2026-08-19). Powers the Authorization Module screens
@@ -524,6 +594,7 @@ spec:
             - { name: AFFINITI_AUTHORIZATION_EXECUTOR_CLIENTID,     valueFrom: { configMapKeyRef: { name: workflow-service-config, key: AFFINITI_AUTHORIZATION_EXECUTOR_CLIENTID } } }
             - { name: AFFINITI_AUTHORIZATION_EXECUTOR_TOKENURI,     valueFrom: { configMapKeyRef: { name: workflow-service-config, key: AFFINITI_AUTHORIZATION_EXECUTOR_TOKENURI } } }
             - { name: AFFINITI_AUTHORIZATION_EXECUTOR_CLIENTSECRET, valueFrom: { secretKeyRef: { name: workflow-executor, key: client-secret } } }
+            - { name: AFFINITI_RBAC_ENFORCE, value: "true" }
 ---
 apiVersion: v1
 kind: Service
