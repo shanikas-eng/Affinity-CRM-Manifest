@@ -73,6 +73,7 @@ spec:
             - { name: SERVER_SERVLET_SESSION_COOKIE_SAMESITE, value: "lax" }
             - { name: AUTH_ISSUERURI, value: "https://crm-collect-plus.affiniti-crm2.duckdns.org/api/auth-service" }
             - { name: AUTH_USER_BACKED_CLIENTS, value: "ai-agent" }
+            - { name: APP_FRONTEND_URL, value: "https://crm-collect-plus.affiniti-crm2.duckdns.org/" }
 ---
 apiVersion: v1
 kind: Service
